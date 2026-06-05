@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicolás Hoyer — Arquitecto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F8F5F0;
+      --warm-white: #FDFCFA;
+      --dark: #1C1A17;
+      --mid: #4A4540;
+      --muted: #9A9087;
+      --accent: #8B7355;
+      --accent-light: #C4A882;
+      --border: rgba(139, 115, 85, 0.15);
+      --border-mid: rgba(139, 115, 85, 0.25);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--warm-white);
+      color: var(--dark);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-light); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 3rem;
+      background: rgba(253, 252, 250, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s ease;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem; font-weight: 400;
+      letter-spacing: 0.05em; color: var(--dark);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 11px; font-weight: 400; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--dark); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 70px;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 3rem 5rem 3rem;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 11px; font-weight: 400; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--accent-light);
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      font-weight: 300; line-height: 1.0;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+    .hero-name em { font-style: italic; color: var(--accent); }
+    .hero-discipline {
+      font-size: 12px; font-weight: 400; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .hero-bio {
+      font-size: 15px; font-weight: 300; line-height: 1.85;
+      color: var(--mid); max-width: 400px; margin-bottom: 3rem;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 11px; font-weight: 400; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--dark);
+      border: 1px solid var(--border-mid); padding: 14px 28px;
+      text-decoration: none; transition: all 0.25s;
+      width: fit-content;
+    }
+    .hero-cta:hover {
+      background: var(--dark); color: var(--warm-white);
+      border-color: var(--dark);
+    }
+    .hero-cta svg { transition: transform 0.25s; }
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .hero-right {
+      background: var(--cream);
+      border-left: 1px solid var(--border);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .hero-monogram {
+      font-family: var(--font-display);
+      font-size: 14rem; font-weight: 300; line-height: 1;
+      color: var(--dark); opacity: 0.05;
+      position: relative; z-index: 1; user-select: none;
+      letter-spacing: -0.05em;
+    }
+    .hero-stats {
+      position: absolute; bottom: 2.5rem; right: 2.5rem; z-index: 2;
+      display: flex; flex-direction: column; gap: 1rem; align-items: flex-end;
+    }
+    .hero-stat {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      padding: 1rem 1.25rem; text-align: right;
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 300; color: var(--dark);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); margin-top: 2px;
+    }
+    .hero-location {
+      position: absolute; top: 2.5rem; left: 2.5rem; z-index: 2;
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); display: flex; align-items: center; gap: 6px;
+    }
+    .hero-location::before {
+      content: ''; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent-light); display: block;
+    }
+
+    /* ── SECTION COMMONS ── */
+    .section { padding: 6rem 3rem; border-top: 1px solid var(--border); }
+    .section-header {
+      display: flex; align-items: baseline; gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .section-num {
+      font-family: var(--font-display);
+      font-size: 0.85rem; font-weight: 300; font-style: italic;
+      color: var(--accent-light);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem; font-weight: 300; letter-spacing: -0.01em;
+    }
+    .section-line { flex: 1; height: 1px; background: var(--border); margin-left: 0.5rem; }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+    }
+    .project-card {
+      padding: 2.5rem; border: 1px solid var(--border);
+      transition: background 0.25s; cursor: default; position: relative;
+    }
+    .project-card:hover { background: var(--cream); }
+    .project-index {
+      font-family: var(--font-display);
+      font-size: 3.5rem; font-weight: 300; font-style: italic;
+      color: var(--border-mid); line-height: 1; margin-bottom: 1.5rem;
+      user-select: none;
+    }
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 1.7rem; font-weight: 400; margin-bottom: 0.5rem; line-height: 1.1;
+    }
+    .project-type {
+      font-size: 10px; font-weight: 400; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .project-desc {
+      font-size: 13.5px; font-weight: 300; line-height: 1.8;
+      color: var(--mid); margin-bottom: 2rem;
+    }
+    .project-footer { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .project-tag {
+      font-size: 10px; font-weight: 400; letter-spacing: 0.08em;
+      text-transform: uppercase; border: 1px solid var(--border-mid);
+      padding: 4px 10px; color: var(--mid);
+    }
+    .project-year {
+      font-family: var(--font-display);
+      font-size: 1rem; font-style: italic;
+      color: var(--muted); margin-left: auto;
+    }
+
+    /* ── SKILLS ── */
+    .skills-layout { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border: 1px solid var(--border); }
+    .skill-group { padding: 2rem; border: 1px solid var(--border); }
+    .skill-group-title {
+      font-size: 10px; font-weight: 400; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.5rem; padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-item { margin-bottom: 1.2rem; }
+    .skill-item-name { font-size: 14px; font-weight: 400; margin-bottom: 2px; }
+    .skill-item-detail { font-size: 11.5px; font-weight: 300; color: var(--muted); margin-bottom: 6px; }
+    .skill-bar-track { height: 1px; background: var(--border-mid); position: relative; }
+    .skill-bar-fill {
+      height: 1px; background: var(--accent); position: absolute; left: 0; top: 0;
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    }
+    .skill-bar-fill[data-width] { width: 0; }
+    .skill-bar-fill.animated { width: var(--target-width); }
+    .ai-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ai-tag {
+      font-size: 11px; font-weight: 400; letter-spacing: 0.06em;
+      border: 1px solid var(--border-mid); padding: 6px 12px; color: var(--mid);
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; border: 1px solid var(--border); }
+    .exp-item { display: grid; grid-template-columns: 220px 1fr; border-bottom: 1px solid var(--border); }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-left {
+      padding: 2.5rem 2rem; background: var(--cream);
+      border-right: 1px solid var(--border);
+    }
+    .exp-period { font-size: 12px; font-weight: 300; color: var(--muted); line-height: 1.8; }
+    .exp-company {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 400; margin-top: 0.75rem; color: var(--dark);
+    }
+    .exp-location { font-size: 11px; font-weight: 300; color: var(--muted); margin-top: 2px; }
+    .exp-right { padding: 2.5rem; }
+    .exp-role {
+      font-size: 15px; font-weight: 400; margin-bottom: 1.25rem; color: var(--dark);
+    }
+    .exp-duties { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .exp-duties li {
+      font-size: 13.5px; font-weight: 300; color: var(--mid);
+      line-height: 1.7; padding-left: 18px; position: relative;
+    }
+    .exp-duties li::before {
+      content: '—'; position: absolute; left: 0;
+      color: var(--accent-light); font-weight: 300;
+    }
+
+    /* ── CONTACT ── */
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); }
+    .contact-left { padding: 3.5rem; border-right: 1px solid var(--border); }
+    .contact-headline {
+      font-family: var(--font-display);
+      font-size: 2.8rem; font-weight: 300; line-height: 1.15;
+      letter-spacing: -0.01em; margin-bottom: 1.5rem;
+    }
+    .contact-headline em { font-style: italic; color: var(--accent); }
+    .contact-text { font-size: 14px; font-weight: 300; color: var(--mid); line-height: 1.85; }
+    .contact-right {
+      padding: 3.5rem; display: flex; flex-direction: column; justify-content: center; gap: 0;
+    }
+    .contact-row {
+      display: flex; align-items: center;
+      padding: 1.4rem 0; border-bottom: 1px solid var(--border);
+    }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-label {
+      font-size: 10px; font-weight: 400; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); width: 80px;
+    }
+    .contact-value { font-size: 15px; font-weight: 300; color: var(--dark); }
+
+    /* ── FOOTER ── */
+    footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 2rem 3rem; border-top: 1px solid var(--border);
+      background: var(--cream);
+    }
+    .footer-copy { font-size: 11px; font-weight: 300; color: var(--muted); letter-spacing: 0.06em; }
+    .footer-back {
+      font-size: 11px; font-weight: 400; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; transition: color 0.2s; cursor: pointer;
+    }
+    .footer-back:hover { color: var(--dark); }
+
+    /* ── FADE IN ── */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { display: none; }
+      .hero-left { padding: 6rem 1.5rem 3rem; }
+      .section { padding: 4rem 1.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-layout { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; }
+      .exp-left { border-right: none; border-bottom: 1px solid var(--border); }
+      .contact-layout { grid-template-columns: 1fr; }
+      .contact-left { border-right: none; border-bottom: 1px solid var(--border); }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#inicio" class="nav-logo">Nicolás Hoyer</a>
+    <ul class="nav-links">
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Arquitecto & Diseñador</div>
+      <h1 class="hero-name">Nicolás<br><em>Hoyer</em></h1>
+      <p class="hero-discipline">Arquitectura · Interiorismo · Paisajismo</p>
+      <p class="hero-bio">Profesional en arquitectura con experiencia en interiorismo y paisajismo, caracterizado por una visión creativa y un fuerte enfoque en el detalle. Me especializo en diseñar espacios que equilibran funcionalidad, sostenibilidad y estética, aportando soluciones estratégicas que optimizan recursos, tiempos y presupuestos.</p>
+      <a href="#proyectos" class="hero-cta">
+        Ver proyectos
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 8h10M9 4l4 4-4 4"/>
+        </svg>
+      </a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-monogram">NH</div>
+      <div class="hero-location">Latinoamérica · Remoto disponible</div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">3+</div>
+          <div class="hero-stat-label">Años de experiencia</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">4</div>
+          <div class="hero-stat-label">Proyectos destacados</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section class="section" id="proyectos">
+    <div class="section-header reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Proyectos</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid reveal">
+
+      <div class="project-card">
+        <div class="project-index">001</div>
+        <h3 class="project-name">Casa Lego</h3>
+        <div class="project-type">Residencial unifamiliar</div>
+        <p class="project-desc">Vivienda de recreación para familia de 4 con enfoque en senderismo y entorno natural. Amplias vistas integran interior y exterior; texturas naturales predominan en acabados. Diseño articulado para contemplar ampliación futura sobre el mismo terreno.</p>
+        <div class="project-footer">
+          <span class="project-tag">Guayaquil, ECU</span>
+          <span class="project-tag">Residencial</span>
+          <span class="project-year">2024</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-index">002</div>
+        <h3 class="project-name">J&R Distribution</h3>
+        <div class="project-type">Ampliación y remodelación empresarial</div>
+        <p class="project-desc">Reforma espacial en edificación existente para sede de distribuidora de licores. Incluye hall de coworking, sala interactiva para activación de marcas, oficinas directivas, sala de conferencias, cocina y terraza exterior.</p>
+        <div class="project-footer">
+          <span class="project-tag">Punto Fijo, VEN</span>
+          <span class="project-tag">Comercial</span>
+          <span class="project-year">2025</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-index">003</div>
+        <h3 class="project-name">ALCA Studio</h3>
+        <div class="project-type">Diseño comercial — Nails Spa</div>
+        <p class="project-desc">Diseño comercial para marca de belleza especializada en manicure y pedicure. Monoambiente con zonas delimitadas para cada servicio bajo una estética ecléctica industrial-minimalista que refuerza la identidad de marca.</p>
+        <div class="project-footer">
+          <span class="project-tag">Medellín, COL</span>
+          <span class="project-tag">Interiorismo</span>
+          <span class="project-year">2024</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-index">004</div>
+        <h3 class="project-name">Proyectos Anexos</h3>
+        <div class="project-type">Reforma residencial, comercial e interiorismo</div>
+        <p class="project-desc">Conjunto de trabajos de reforma y diseño de interiores en distintas escalas y tipologías a lo largo de Latinoamérica. Intervenciones con enfoque en detalle constructivo y optimización del espacio existente.</p>
+        <div class="project-footer">
+          <span class="project-tag">Latinoamérica</span>
+          <span class="project-tag">Mixto</span>
+          <span class="project-year">2023–2025</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section class="section" id="habilidades">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Habilidades</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-layout reveal">
+
+      <div class="skill-group">
+        <div class="skill-group-title">Dibujo técnico</div>
+        <div class="skill-item">
+          <div class="skill-item-name">AutoCAD</div>
+          <div class="skill-item-detail">Planimetría 2D y detalles constructivos · Avanzado</div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="92" style="--target-width: 92%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Modelado 3D</div>
+        <div class="skill-item">
+          <div class="skill-item-name">SketchUp</div>
+          <div class="skill-item-detail">Modelado 3D + documentación de interiores · Avanzado</div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="92" style="--target-width: 92%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-name">Revit BIM</div>
+          <div class="skill-item-detail">Modelado paramétrico y coordinación técnica · Intermedio</div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="65" style="--target-width: 65%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Visualización</div>
+        <div class="skill-item">
+          <div class="skill-item-name">Lumion</div>
+          <div class="skill-item-detail">Renders exteriores y videos · Avanzado</div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="92" style="--target-width: 92%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-name">Twinmotion</div>
+          <div class="skill-item-detail">Renders exteriores y videos · Avanzado</div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="90" style="--target-width: 90%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-name">Enscape</div>
+          <div class="skill-item-detail">Renderizado fotorrealista · Intermedio</div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="65" style="--target-width: 65%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Post producción</div>
+        <div class="skill-item">
+          <div class="skill-item-name">Photoshop</div>
+          <div class="skill-item-detail">Postproducción visual · Avanzado</div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="92" style="--target-width: 92%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-name">Illustrator</div>
+          <div class="skill-item-detail">Postproducción visual · Intermedio</div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" data-width="68" style="--target-width: 68%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-group" style="grid-column: span 2;">
+        <div class="skill-group-title">Inteligencia artificial</div>
+        <div class="ai-tags">
+          <span class="ai-tag">Claude</span>
+          <span class="ai-tag">Gemini</span>
+          <span class="ai-tag">ChatGPT</span>
+          <span class="ai-tag">Notion AI</span>
+          <span class="ai-tag">Microsoft Copilot</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section class="section" id="experiencia">
+    <div class="section-header reveal">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Experiencia</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-list reveal">
+
+      <div class="exp-item">
+        <div class="exp-left">
+          <div class="exp-period">Dic 2024 — Actualidad</div>
+          <div class="exp-company">Libre ejercicio</div>
+          <div class="exp-location">Latinoamérica</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">Diseñador Arquitectónico — Independiente</div>
+          <ul class="exp-duties">
+            <li>Conceptualización y desarrollo de propuestas arquitectónicas de alto impacto con estética vanguardista y funcional</li>
+            <li>Supervisión técnica y dirección de obra con fidelidad al plan original</li>
+            <li>Coordinación de equipos y flujos de trabajo en software BIM, CAD y visualización 3D</li>
+            <li>Consultoría estratégica transformando necesidades habitacionales y comerciales en espacios de alto valor</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-left">
+          <div class="exp-period">Jun 2024 — Oct 2024</div>
+          <div class="exp-company">Este Taller</div>
+          <div class="exp-location">Guayaquil, ECU · Remoto</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">Diseñador Arquitectónico — Colaboración remota</div>
+          <ul class="exp-duties">
+            <li>Diseños interiores residenciales en SketchUp con Layout</li>
+            <li>Desarrollo de detalles técnicos: gabinetes, muebles integrados y acabados</li>
+            <li>Producción de renders en Lumion y coordinación visual con clientes</li>
+            <li>Documentación técnica completa en inglés y español</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-left">
+          <div class="exp-period">Ene 2023 — Dic 2023</div>
+          <div class="exp-company">U. Católica Luis Amigó</div>
+          <div class="exp-location">Medellín, COL</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">Residente de Obra — Práctica profesional</div>
+          <ul class="exp-duties">
+            <li>Supervisión técnica de construcción en campus universitario</li>
+            <li>Apoyo en obra y decisiones técnicas basadas en condiciones reales</li>
+            <li>Ajustes de planos arquitectónicos y coordinación con contratistas</li>
+            <li>Inspección de acabados, muebles fijos y detalles arquitectónicos personalizados</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section" id="contacto">
+    <div class="section-header reveal">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Contacto</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-layout reveal">
+      <div class="contact-left">
+        <h3 class="contact-headline">Hablemos de<br>tu próximo<br><em>proyecto</em></h3>
+        <p class="contact-text">Disponible para proyectos de arquitectura, interiorismo y paisajismo en toda Latinoamérica. Trabajo tanto de forma presencial como en colaboración remota.</p>
+      </div>
+      <div class="contact-right">
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">unhoyer@gmail.com</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Instagram</span>
+          <span class="contact-value">@estudiohoyer</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Zona</span>
+          <span class="contact-value">Latinoamérica — Remoto disponible</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Idiomas</span>
+          <span class="contact-value">Español · Inglés</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-copy">© 2025 Nicolás Hoyer — Arquitecto &amp; Diseñador</span>
+    <a onclick="window.scrollTo({top:0,behavior:'smooth'})" class="footer-back">↑ Inicio</a>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // animate skill bars inside
+          e.target.querySelectorAll('.skill-bar-fill[data-width]').forEach(bar => {
+            bar.classList.add('animated');
+          });
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Hero fade in on load
+    document.querySelector('.hero-left').style.opacity = '0';
+    document.querySelector('.hero-left').style.transform = 'translateY(20px)';
+    setTimeout(() => {
+      const h = document.querySelector('.hero-left');
+      h.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
+      h.style.opacity = '1';
+      h.style.transform = 'none';
+    }, 100);
+
+    // Shrink nav on scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 60) {
+        nav.style.padding = '0.85rem 3rem';
+      } else {
+        nav.style.padding = '1.25rem 3rem';
+      }
+    });
+  </script>
+</body>
+</html>
